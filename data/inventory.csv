@@ -1,0 +1,7 @@
+part_id,part_name,category,current_stock,reorder_threshold,unit_price,location,supplier
+BRK-001,Brake Pads,Brakes,12,20,45.99,Shelf A3,AutoZone
+FLT-002,Oil Filter,Filters,5,15,9.49,Shelf B1,NAPA Auto Parts
+SPK-003,Spark Plug,Electrical,30,25,3.99,Bin C2,O'Reilly
+AIR-004,Air Filter,Filters,8,10,12.99,Shelf B2,Advance Auto
+BAT-005,Car Battery,Electrical,2,5,129.99,Back Room,AutoZone
+BLT-006,Serpentine Belt,Engine,6,10,24.50,Shelf D1,NAPA Auto Parts

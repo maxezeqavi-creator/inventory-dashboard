@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Inventory Dashboard</h1>
+
+    <p><em>Last updated: {{ last_updated }}</em></p>
+
+    <a href="/download-reorder">
+        <button>Download Reorder List</button>
+    </a>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label for="file">Upload New Inventory CSV:</label>
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Part ID</th>
+                <th>Part Name</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Threshold</th>
+                <th>Unit Price</th>
+                <th>Location</th>
+                <th>Supplier</th>
+                <th>Reorder?</th>
+                <th>Suggested Qty</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for part in parts %}
+            <tr {% if part.reorder_needed %}style="background-color:#ffe0e0"{% endif %}>
+                <td>{{ part.part_id }}</td>
+                <td>{{ part.part_name }}</td>
+                <td>{{ part.category }}</td>
+                <td>{{ part.current_stock }}</td>
+                <td>{{ part.reorder_threshold }}</td>
+                <td>${{ "%.2f"|format(part.unit_price) }}</td>
+                <td>{{ part.location }}</td>
+                <td>{{ part.supplier }}</td>
+                <td>{{ 'Yes' if part.reorder_needed else 'No' }}</td>
+                <td>{{ part.suggested_reorder }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
